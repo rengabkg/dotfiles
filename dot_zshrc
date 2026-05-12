@@ -15,10 +15,9 @@ DISABLE_AUTO_UPDATE="true"
 ZSH_DISABLE_COMPFIX="true"
 plugins=(
     direnv
-    gitfast
     colored-man-pages
     zsh-autosuggestions
-    zsh-syntax-highlighting
+    fast-syntax-highlighting
 )
 
 source $ZSH/oh-my-zsh.sh
