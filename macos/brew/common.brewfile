@@ -8,7 +8,6 @@ brew "ripgrep"
 brew "wget"
 
 cask "caffeine"
-cask "cheatsheet"
 cask "claude"
 cask "discord"
 cask "firefox"
