@@ -1,0 +1,84 @@
+# Repository Guidance
+
+## Purpose
+
+This is a personal macOS/Linux dotfiles repository managed with
+[chezmoi](https://www.chezmoi.io/). It provisions shell configuration,
+editor and terminal settings, Homebrew packages, and macOS defaults so a new
+machine can be set up reproducibly.
+
+## Working Rules
+
+- Edit files in this source repository, not the generated files under `$HOME`.
+- Use `chezmoi diff` to preview user-visible changes.
+- Do not run `chezmoi apply` unless the user explicitly asks; it modifies the
+  home directory and can run provisioning scripts.
+- Keep agent-only repository files such as `AGENTS.md` and `CLAUDE.md` in
+  `.chezmoiignore` so chezmoi does not copy them into `$HOME`.
+- After changing a `.tmpl` shell script, render it with
+  `chezmoi execute-template` and validate the output with `bash -n`.
+
+## Common Commands
+
+```bash
+# Preview changes to managed dotfiles
+chezmoi diff
+
+# Apply all dotfiles and run eligible scripts (only when explicitly requested)
+chezmoi apply
+
+# Add or edit a managed home-directory file
+chezmoi add ~/.some_config
+chezmoi edit ~/.zshrc
+
+# Test a template expression
+chezmoi execute-template '{{ .chezmoi.os }}'
+
+# Render and syntax-check a run script
+chezmoi execute-template < run_onchange_before_00-install-packages-macos.sh.tmpl | bash -n
+
+# Force all run_onchange scripts to run again (destructive; ask first)
+chezmoi state delete-bucket --bucket=scriptState
+chezmoi apply
+```
+
+## Repository Layout
+
+### Chezmoi naming
+
+- `dot_` becomes `.`; for example, `dot_zshrc` manages `~/.zshrc`.
+- `exact_` makes a directory exact, removing unmanaged entries at apply time.
+- `run_onchange_before_` runs before file sync when rendered content changes.
+- `run_onchange_after_` runs after file sync when rendered content changes.
+- `.tmpl` files use chezmoi's Go template syntax and are rendered before use.
+
+### Provisioning
+
+- `.chezmoiexternal.toml` downloads oh-my-zsh, Powerlevel10k, and zsh plugins
+  as weekly refreshed archives.
+- `macos/brew/common.brewfile` contains everyday applications and utilities.
+- `macos/brew/dev.brewfile` contains development tools.
+- `macos/defaults/stats.plist` contains Stats menu bar preferences.
+- `macos/` is ignored as a chezmoi target; run scripts consume its files from
+  the source directory.
+
+Run scripts execute in lexical order:
+
+1. `run_onchange_before_00-install-packages-macos.sh.tmpl` installs both
+   Brewfiles on macOS.
+2. `run_onchange_after_00-setup-macos-defaults.sh.tmpl` applies macOS defaults
+   and the Stats plist on macOS.
+3. `run_onchange_after_01-setup-pipx-binaries.sh.tmpl` installs Python tools
+   with pipx.
+
+The first two scripts embed SHA256 hashes of their input files in rendered
+comments. Changing an included Brewfile or plist therefore changes the
+rendered script and makes chezmoi run it again.
+
+## Gotchas
+
+- A plain `run_` script executes on every `chezmoi apply`; the checksum trigger
+  pattern only provides stateful reruns with `run_onchange_` scripts.
+- `exact_` directories may delete unmanaged files from their destination.
+- Template validation should render the whole file, not inspect only the Go
+  template expression.

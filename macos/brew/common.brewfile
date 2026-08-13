@@ -9,6 +9,7 @@ brew "wget"
 
 cask "caffeine"
 cask "claude"
+cask "chatgpt"
 cask "discord"
 cask "firefox"
 cask "google-chrome"
