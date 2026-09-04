@@ -23,7 +23,6 @@ cask "proton-mail-bridge"       # For accessign proton mail in Apple mail.
 cask "rectangle"                # Window snapping.
 cask "sony-ps-remote-play"
 cask "stats"                    # System stats on the menu bar.
-cask "tomatobar"
 cask "transmission"             # Torrent client.
 cask "whatsapp"
 
