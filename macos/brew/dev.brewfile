@@ -18,6 +18,12 @@ cask "docker-desktop"
 # Golang
 brew "go"
 
+# C/C++
+brew "llvm"
+
+# Rust (toolchains are managed by rustup, not the rust formula)
+brew "rustup"
+
 # Buf
 tap "bufbuild/buf"
 brew "buf"

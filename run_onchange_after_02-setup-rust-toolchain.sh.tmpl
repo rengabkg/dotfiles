@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+{{ if eq .chezmoi.os "darwin" }}
+echo "===== Setting up Rust toolchain ====="
+
+# rustup is keg-only. Bootstrap scripts do not load the interactive shell PATH.
+rustup="$(brew --prefix rustup)/bin/rustup"
+
+# Do not update an existing stable toolchain or change a chosen default.
+if ! "$rustup" run stable rustc --version > /dev/null 2>&1; then
+    "$rustup" toolchain install stable --profile minimal --no-self-update
+fi
+"$rustup" component add --toolchain stable rustfmt clippy rust-src
+{{ end }}
