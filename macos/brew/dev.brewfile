@@ -3,6 +3,7 @@ brew "direnv"
 
 # Python
 brew "python3"
+brew "uv"
 
 # Gcloud
 cask "gcloud-cli"
@@ -30,9 +31,6 @@ brew "buf"
 
 # Node
 brew "corepack"
-
-# Python
-brew "pipx"
 
 # Local testing
 cask "kreya"

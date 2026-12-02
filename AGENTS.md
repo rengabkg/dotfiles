@@ -68,8 +68,11 @@ Run scripts execute in lexical order:
    Brewfiles on macOS.
 2. `run_onchange_after_00-setup-macos-defaults.sh.tmpl` applies macOS defaults
    and the Stats plist on macOS.
-3. `run_onchange_after_01-setup-pipx-binaries.sh.tmpl` installs Python tools
-   with pipx.
+3. `run_onchange_after_02-setup-rust-toolchain.sh.tmpl` sets up the stable
+   Rust toolchain and its development components on macOS.
+
+Python projects and command-line tools are managed with uv, installed by
+`macos/brew/dev.brewfile`.
 
 The first two scripts embed SHA256 hashes of their input files in rendered
 comments. Changing an included Brewfile or plist therefore changes the
