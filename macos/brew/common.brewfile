@@ -34,5 +34,4 @@ cask "logitech-options"
 
 # Mac App Store Applications.
 mas "Bitwarden", id: 1352778147
-mas "Numbers", id: 409203825
 mas "Kindle", id: 302584613
