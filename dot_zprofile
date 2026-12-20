@@ -9,3 +9,6 @@ export GPG_TTY
 
 # Binaries installed with uv tool install.
 export PATH="$PATH:$HOME/.local/bin"
+
+# Rust toolchain from rustup, and binaries installed with cargo install.
+export PATH="$HOME/.cargo/bin:$(brew --prefix)/opt/rustup/bin:$PATH"
