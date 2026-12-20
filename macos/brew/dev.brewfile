@@ -1,20 +1,13 @@
+# Development tools installed on every Mac.
+
 # Misc tools
 brew "direnv"
 
-# Python
-brew "python3"
+# Python (uv also installs and manages Python versions)
 brew "uv"
 
-# Gcloud
-cask "gcloud-cli"
-
 # IDEs
-cask "claude-code"
-cask "codex"
 cask "visual-studio-code"
-
-# Docker
-cask "docker-desktop"
 
 # Golang
 brew "go"
@@ -25,19 +18,5 @@ brew "llvm"
 # Rust (toolchains are managed by rustup, not the rust formula)
 brew "rustup"
 
-# Buf
-tap "bufbuild/buf"
-brew "buf"
-
 # Node
 brew "corepack"
-
-# Local testing
-cask "kreya"
-cask "ngrok"
-
-# Terraform
-brew "tfenv"
-
-# Fonts
-cask "font-go-mono-nerd-font"

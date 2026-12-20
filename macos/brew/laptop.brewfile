@@ -1,0 +1,45 @@
+# Installed only on the MacBook Air.
+
+brew "gnupg"
+brew "mas"
+brew "pandoc"
+
+cask "caffeine"
+cask "firefox"
+cask "hiddenbar"                # For hiding menu bar items.
+cask "logseq"
+cask "proton-mail-bridge"       # For accessing Proton Mail in Apple Mail.
+cask "sony-ps-remote-play"
+cask "transmission"             # Torrent client.
+cask "whatsapp"
+
+# Python (used by gcloud, see CLOUDSDK_PYTHON in dot_zshrc)
+brew "python3"
+
+# Gcloud
+cask "gcloud-cli"
+
+# Coding agents
+cask "claude-code"
+cask "codex"
+
+# Docker
+cask "docker-desktop"
+
+# Buf
+tap "bufbuild/buf"
+brew "buf"
+
+# Local testing
+cask "kreya"
+cask "ngrok"
+
+# Terraform
+brew "tfenv"
+
+# Fonts
+cask "font-go-mono-nerd-font"
+
+# Mac App Store Applications.
+mas "Bitwarden", id: 1352778147
+mas "Kindle", id: 302584613

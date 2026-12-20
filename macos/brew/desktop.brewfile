@@ -1,0 +1,4 @@
+# Installed only on the Mac mini (Zeus).
+
+cask "bitwarden"
+cask "tailscale-app"

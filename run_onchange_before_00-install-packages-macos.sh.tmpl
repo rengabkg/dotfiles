@@ -3,6 +3,10 @@
 set -euo pipefail
 
 {{ if eq .chezmoi.os "darwin" }}
+{{- $machine := "laptop" }}
+{{- if eq (output "scutil" "--get" "ComputerName" | trim) "Zeus" }}
+{{- $machine = "desktop" }}
+{{- end }}
 echo "===== Installing packages ====="
 echo "Using Homebrew as package manager."
 
@@ -13,7 +17,9 @@ install_brewfile() {
 
 # {{ include "macos/brew/common.brewfile" | sha256sum }}
 # {{ include "macos/brew/dev.brewfile" | sha256sum }}
+# {{ include (printf "macos/brew/%s.brewfile" $machine) | sha256sum }}
 install_brewfile "common"
 install_brewfile "dev"
+install_brewfile "{{ $machine }}"
 
 {{ end }}

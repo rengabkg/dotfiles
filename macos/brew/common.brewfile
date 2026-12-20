@@ -1,34 +1,21 @@
+# Installed on every Mac.
+
 brew "fastfetch"
 brew "fzf"                      # Fuzzy search in the terminal.
-brew "gnupg"
 brew "htop"
-brew "mas"
-brew "pandoc"
 brew "ripgrep"
 brew "wget"
 
-cask "caffeine"
-cask "claude"
 cask "chatgpt"
+cask "claude"
 cask "discord"
-cask "firefox"
 cask "google-chrome"
 cask "google-gemini"
-cask "hiddenbar"                # For hiding menu bar items.
 cask "iina"
 cask "kitty"
-cask "logseq"
 cask "maccy"                    # Clipboard manager.
-cask "proton-mail-bridge"       # For accessign proton mail in Apple mail.
 cask "rectangle"                # Window snapping.
-cask "sony-ps-remote-play"
 cask "stats"                    # System stats on the menu bar.
-cask "transmission"             # Torrent client.
-cask "whatsapp"
 
 # Fonts.
 cask "font-maple-mono-nf"
-
-# Mac App Store Applications.
-mas "Bitwarden", id: 1352778147
-mas "Kindle", id: 302584613

@@ -56,16 +56,21 @@ chezmoi apply
 
 - `.chezmoiexternal.toml` downloads oh-my-zsh, Powerlevel10k, and zsh plugins
   as weekly refreshed archives.
-- `macos/brew/common.brewfile` contains everyday applications and utilities.
-- `macos/brew/dev.brewfile` contains development tools.
+- `macos/brew/common.brewfile` contains everyday applications and utilities
+  for every Mac.
+- `macos/brew/dev.brewfile` contains development tools for every Mac.
+- `macos/brew/desktop.brewfile` contains packages only for the Mac mini, which
+  is a development machine and homelab server.
+- `macos/brew/laptop.brewfile` contains packages only for the MacBook Air.
 - `macos/defaults/stats.plist` contains Stats menu bar preferences.
 - `macos/` is ignored as a chezmoi target; run scripts consume its files from
   the source directory.
 
 Run scripts execute in lexical order:
 
-1. `run_onchange_before_00-install-packages-macos.sh.tmpl` installs both
-   Brewfiles on macOS.
+1. `run_onchange_before_00-install-packages-macos.sh.tmpl` installs the common,
+   dev, and machine-specific Brewfiles on macOS. It uses `desktop.brewfile`
+   when the macOS computer name is `Zeus` and `laptop.brewfile` otherwise.
 2. `run_onchange_after_00-setup-macos-defaults.sh.tmpl` applies macOS defaults
    and the Stats plist on macOS.
 3. `run_onchange_after_02-setup-rust-toolchain.sh.tmpl` sets up the stable
@@ -80,6 +85,8 @@ rendered script and makes chezmoi run it again.
 
 ## Gotchas
 
+- Renaming the Mac mini from `Zeus` makes it install `laptop.brewfile` unless
+  the name in the install script is updated too.
 - A plain `run_` script executes on every `chezmoi apply`; the checksum trigger
   pattern only provides stateful reruns with `run_onchange_` scripts.
 - `exact_` directories may delete unmanaged files from their destination.
