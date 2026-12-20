@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Claude Code status line: model, effort, context used, and plan usage left.
+# Claude Code status line: machine, directory, model, effort, context used, and
+# plan usage left.
 # Claude Code sends session details as JSON on stdin. Usage limits are missing
 # until the first reply in a session, and each part is skipped when absent.
 
@@ -12,6 +13,7 @@
   read -r five_reset
   read -r week_used
   read -r week_reset
+  IFS= read -r dir
 } < <(jq -r '
   def pct: if . == null then "" else round end;
   (.model.display_name // ""),
@@ -20,12 +22,18 @@
   (.rate_limits.five_hour.used_percentage | pct),
   (.rate_limits.five_hour.resets_at // "" | if . == "" then . else floor end),
   (.rate_limits.seven_day.used_percentage | pct),
-  (.rate_limits.seven_day.resets_at // "" | if . == "" then . else floor end)
+  (.rate_limits.seven_day.resets_at // "" | if . == "" then . else floor end),
+  (.workspace.current_dir // .cwd // "")
 ')
+
+# Claude Code cuts off wider lines.
+max_width=$(( ${COLUMNS:-120} - 4 ))
 
 # Gruvbox dark colors.
 dim=$'\033[38;5;246m'
 text=$'\033[38;5;223m'
+aqua=$'\033[38;5;108m'
+blue=$'\033[38;5;109m'
 reset=$'\033[0m'
 
 # Green, yellow, orange, then red as the percentage used goes up.
@@ -56,15 +64,6 @@ limit() {
   [ -n "$3" ] && printf ' %s(resets %s)%s' "$dim" "$(time_until "$3")" "$reset"
 }
 
-session=()
-[ -n "$model" ]    && session+=("$text$model$reset")
-[ -n "$effort" ]   && session+=("$text$effort$reset")
-[ -n "$ctx_used" ] && session+=("${dim}context $(color "$ctx_used")$ctx_used% used$reset")
-
-limits=()
-[ -n "$five_used" ] && limits+=("$(limit 5h "$five_used" "$five_reset")")
-[ -n "$week_used" ] && limits+=("$(limit 7d "$week_used" "$week_reset")")
-
 # Join arguments with a separator.
 join() {
   local line="" part
@@ -82,12 +81,37 @@ width() {
   printf '%d' "${#plain}"
 }
 
-# Claude Code cuts off lines wider than COLUMNS - 4, so put the limits on a
-# second line when everything does not fit on one.
-line=$(join "${session[@]}" "${limits[@]}")
-if [ "${#limits[@]}" -gt 0 ] && [ "$(width "$line")" -gt $(( ${COLUMNS:-120} - 4 )) ]; then
-  join "${session[@]}"
-  printf '\n'
-  line=$(join "${limits[@]}")
+machine=$(scutil --get ComputerName 2>/dev/null || hostname -s)
+case "$dir" in
+  "$HOME" | "$HOME"/*) dir="~${dir#"$HOME"}" ;;
+esac
+# Keep the end of a directory that is too long for one line.
+room=$(( max_width - ${#machine} - 1 ))
+if [ "${#dir}" -gt "$room" ] && [ "$room" -gt 1 ]; then
+  dir="…${dir: -$(( room - 1 ))}"
 fi
+place="$aqua$machine$reset"
+[ -n "$dir" ] && place+=" $blue$dir$reset"
+
+session=()
+[ -n "$model" ]    && session+=("$text$model$reset")
+[ -n "$effort" ]   && session+=("$text$effort$reset")
+[ -n "$ctx_used" ] && session+=("${dim}context $(color "$ctx_used")$ctx_used% used$reset")
+
+limits=()
+[ -n "$five_used" ] && limits+=("$(limit 5h "$five_used" "$five_reset")")
+[ -n "$week_used" ] && limits+=("$(limit 7d "$week_used" "$week_reset")")
+
+# Put as many groups on each line as fit, without splitting a group.
+line="$place"
+for group in "$(join "${session[@]}")" "$(join "${limits[@]}")"; do
+  [ -z "$group" ] && continue
+  longer=$(join "$line" "$group")
+  if [ "$(width "$longer")" -le "$max_width" ]; then
+    line="$longer"
+  else
+    printf '%s\n' "$line"
+    line="$group"
+  fi
+done
 printf '%s\n' "$line"
