@@ -1,6 +1,3 @@
 macos/
 AGENTS.md
 CLAUDE.md
-.claude/*
-.claude/**/*
-!.claude/statusline-command.sh

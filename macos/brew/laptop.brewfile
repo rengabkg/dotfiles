@@ -20,7 +20,6 @@ brew "python3"
 cask "gcloud-cli"
 
 # Coding agents
-cask "claude-code"
 cask "codex"
 
 # Docker
