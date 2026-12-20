@@ -29,9 +29,6 @@ cask "whatsapp"
 # Fonts.
 cask "font-maple-mono-nf"
 
-# For MX Master 3 mouse.
-cask "logitech-options"
-
 # Mac App Store Applications.
 mas "Bitwarden", id: 1352778147
 mas "Kindle", id: 302584613
