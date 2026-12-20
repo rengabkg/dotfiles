@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Battery_state</key>
+	<true/>
+	<key>Battery_widget</key>
+	<string>battery</string>
+	<key>Bluetooth_state</key>
+	<false/>
+	<key>CPU_barChart_position</key>
+	<integer>3</integer>
+	<key>CPU_icon_position</key>
+	<integer>6</integer>
+	<key>CPU_label_position</key>
+	<integer>2</integer>
+	<key>CPU_lineChart_position</key>
+	<integer>1</integer>
+	<key>CPU_line_chart_box</key>
+	<false/>
+	<key>CPU_line_chart_frame</key>
+	<false/>
+	<key>CPU_line_chart_value</key>
+	<false/>
+	<key>CPU_line_chart_valueColor</key>
+	<true/>
+	<key>CPU_mini_alignment</key>
+	<string>right</string>
+	<key>CPU_mini_position</key>
+	<integer>0</integer>
+	<key>CPU_oneView</key>
+	<true/>
+	<key>CPU_pieChart_position</key>
+	<integer>4</integer>
+	<key>CPU_state</key>
+	<true/>
+	<key>CPU_tachometer_position</key>
+	<integer>5</integer>
+	<key>CPU_widget</key>
+	<string>line_chart,mini</string>
+	<key>Clock_state</key>
+	<false/>
+	<key>Disk_ATASMART</key>
+	<false/>
+	<key>Disk_barChart_position</key>
+	<integer>3</integer>
+	<key>Disk_icon_position</key>
+	<integer>1</integer>
+	<key>Disk_label_position</key>
+	<integer>5</integer>
+	<key>Disk_memory_position</key>
+	<integer>6</integer>
+	<key>Disk_mini_position</key>
+	<integer>0</integer>
+	<key>Disk_networkChart_position</key>
+	<integer>8</integer>
+	<key>Disk_pieChart_position</key>
+	<integer>2</integer>
+	<key>Disk_speed_position</key>
+	<integer>7</integer>
+	<key>Disk_state</key>
+	<true/>
+	<key>Disk_text_position</key>
+	<integer>4</integer>
+	<key>Disk_widget</key>
+	<string>mini</string>
+	<key>GPU_barChart_position</key>
+	<integer>3</integer>
+	<key>GPU_icon_position</key>
+	<integer>6</integer>
+	<key>GPU_label_position</key>
+	<integer>2</integer>
+	<key>GPU_lineChart_position</key>
+	<integer>1</integer>
+	<key>GPU_line_chart_box</key>
+	<false/>
+	<key>GPU_line_chart_color</key>
+	<string>monochrome</string>
+	<key>GPU_line_chart_scale</key>
+	<string>none</string>
+	<key>GPU_line_chart_valueColor</key>
+	<true/>
+	<key>GPU_mini_alignment</key>
+	<string>right</string>
+	<key>GPU_mini_position</key>
+	<integer>0</integer>
+	<key>GPU_oneView</key>
+	<true/>
+	<key>GPU_state</key>
+	<true/>
+	<key>GPU_tachometer_position</key>
+	<integer>4</integer>
+	<key>GPU_text_position</key>
+	<integer>5</integer>
+	<key>GPU_widget</key>
+	<string>mini,line_chart</string>
+	<key>NSSplitView Subview Frames NSColorPanelSplitView</key>
+	<array>
+		<string>0.000000, 0.000000, 266.000000, 300.000000, NO, NO</string>
+		<string>0.000000, 320.000000, 266.000000, 77.000000, NO, NO</string>
+	</array>
+	<key>NSToolbar Configuration com.apple.NSColorPanel</key>
+	<dict>
+		<key>TB Is Shown</key>
+		<true/>
+	</dict>
+	<key>NSToolbar Configuration eu.exelban.Stats.Settings.Toolbar</key>
+	<dict>
+		<key>TB Display Mode</key>
+		<integer>1</integer>
+		<key>TB Icon Size Mode</key>
+		<integer>1</integer>
+		<key>TB Is Shown</key>
+		<true/>
+		<key>TB Size Mode</key>
+		<integer>1</integer>
+	</dict>
+	<key>NSWindow Frame NSColorPanel</key>
+	<string>0 122 266 366 0 0 2560 1410 </string>
+	<key>NSWindow Frame eu.exelban.Stats.Settings.WindowFrame</key>
+	<string>920 548 720 480 0 0 2560 1410 </string>
+	<key>Network_icon_position</key>
+	<integer>5</integer>
+	<key>Network_label_position</key>
+	<integer>2</integer>
+	<key>Network_networkChart_position</key>
+	<integer>0</integer>
+	<key>Network_oneView</key>
+	<true/>
+	<key>Network_previewRange</key>
+	<integer>0</integer>
+	<key>Network_speed_icon</key>
+	<string>arrows</string>
+	<key>Network_speed_iconAlignment</key>
+	<string>left</string>
+	<key>Network_speed_mode</key>
+	<string>twoRows</string>
+	<key>Network_speed_position</key>
+	<integer>1</integer>
+	<key>Network_state</key>
+	<true/>
+	<key>Network_state_position</key>
+	<integer>3</integer>
+	<key>Network_text_position</key>
+	<integer>4</integer>
+	<key>Network_widget</key>
+	<string>speed,network_chart</string>
+	<key>RAM_barChart_position</key>
+	<integer>2</integer>
+	<key>RAM_icon_position</key>
+	<integer>9</integer>
+	<key>RAM_label_position</key>
+	<integer>1</integer>
+	<key>RAM_lineChart_position</key>
+	<integer>3</integer>
+	<key>RAM_memory_position</key>
+	<integer>5</integer>
+	<key>RAM_mini_label</key>
+	<true/>
+	<key>RAM_mini_position</key>
+	<integer>0</integer>
+	<key>RAM_pieChart_position</key>
+	<integer>4</integer>
+	<key>RAM_state</key>
+	<true/>
+	<key>RAM_state_position</key>
+	<integer>8</integer>
+	<key>RAM_tachometer_position</key>
+	<integer>6</integer>
+	<key>RAM_text_position</key>
+	<integer>7</integer>
+	<key>RAM_widget</key>
+	<string>mini</string>
+	<key>SSD_mini_color</key>
+	<string>monochrome</string>
+	<key>Sensors_state</key>
+	<false/>
+	<key>Sensors_widget</key>
+	<string>label</string>
+	<key>runAtLoginInitialized</key>
+	<true/>
+	<key>setupProcess</key>
+	<true/>
+	<key>support_ts</key>
+	<integer>1797778808</integer>
+	<key>update-interval</key>
+	<string>Silent</string>
+	<key>updater_check_ts</key>
+	<integer>1797778808</integer>
+	<key>version</key>
+	<string>3.1.5</string>
+</dict>
+</plist>

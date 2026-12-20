@@ -62,7 +62,8 @@ chezmoi apply
 - `macos/brew/desktop.brewfile` contains packages only for the Mac mini, which
   is a development machine and homelab server.
 - `macos/brew/laptop.brewfile` contains packages only for the MacBook Air.
-- `macos/defaults/stats.plist` contains Stats menu bar preferences.
+- `macos/defaults/stats.plist` contains Stats menu bar preferences for the
+  MacBook Air, and `macos/defaults/stats-desktop.plist` those for the Mac mini.
 - `macos/` is ignored as a chezmoi target; run scripts consume its files from
   the source directory.
 
@@ -72,7 +73,8 @@ Run scripts execute in lexical order:
    dev, and machine-specific Brewfiles on macOS. It uses `desktop.brewfile`
    when the macOS computer name is `Zeus` and `laptop.brewfile` otherwise.
 2. `run_onchange_after_00-setup-macos-defaults.sh.tmpl` applies macOS defaults
-   and the Stats plist on macOS.
+   and the machine's Stats plist on macOS, chosen by computer name in the same
+   way.
 3. `run_onchange_after_02-setup-rust-toolchain.sh.tmpl` sets up the stable
    Rust toolchain and its development components on macOS.
 
@@ -85,8 +87,8 @@ rendered script and makes chezmoi run it again.
 
 ## Gotchas
 
-- Renaming the Mac mini from `Zeus` makes it install `laptop.brewfile` unless
-  the name in the install script is updated too.
+- Renaming the Mac mini from `Zeus` makes it use `laptop.brewfile` and the
+  MacBook Air's Stats plist unless the name in both scripts is updated too.
 - A plain `run_` script executes on every `chezmoi apply`; the checksum trigger
   pattern only provides stateful reruns with `run_onchange_` scripts.
 - `exact_` directories may delete unmanaged files from their destination.

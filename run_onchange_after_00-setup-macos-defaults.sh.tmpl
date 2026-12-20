@@ -3,9 +3,13 @@
 set -euo pipefail
 
 {{ if eq .chezmoi.os "darwin" }}
+{{- $stats := "stats.plist" }}
+{{- if eq (output "scutil" "--get" "ComputerName" | trim) "Zeus" }}
+{{- $stats = "stats-desktop.plist" }}
+{{- end }}
 
 echo "Importing defaults for stats app"
-# {{ include "macos/defaults/stats.plist" | sha256sum }}
-defaults import eu.exelban.Stats ~/.local/share/chezmoi/macos/defaults/stats.plist
+# {{ include (printf "macos/defaults/%s" $stats) | sha256sum }}
+defaults import eu.exelban.Stats ~/.local/share/chezmoi/macos/defaults/{{ $stats }}
 
 {{ end }}
