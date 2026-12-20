@@ -19,9 +19,6 @@ brew "python3"
 # Gcloud
 cask "gcloud-cli"
 
-# Coding agents
-cask "codex"
-
 # Docker
 cask "docker-desktop"
 

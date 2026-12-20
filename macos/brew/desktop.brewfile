@@ -2,3 +2,6 @@
 
 cask "bitwarden"
 cask "tailscale-app"
+
+# Coding agents
+cask "claude-code"
