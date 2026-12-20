@@ -2,6 +2,7 @@
 
 # Misc tools
 brew "direnv"
+brew "gh"                       # GitHub CLI, also used by coding agents.
 
 # Python (uv also installs and manages Python versions)
 brew "uv"

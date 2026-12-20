@@ -85,6 +85,11 @@ Run scripts execute in lexical order:
 Python projects and command-line tools are managed with uv, installed by
 `macos/brew/dev.brewfile`.
 
+GitHub is managed with `gh`, also installed by `macos/brew/dev.brewfile`. Sign
+in once on each machine with
+`gh auth login --web --git-protocol ssh --skip-ssh-key`. Never add its token or
+`~/.config/gh/hosts.yml` to this repository.
+
 The first two scripts embed SHA256 hashes of their input files in rendered
 comments. Changing an included Brewfile or plist therefore changes the
 rendered script and makes chezmoi run it again.
@@ -96,6 +101,9 @@ rendered script and makes chezmoi run it again.
   both scripts and `.chezmoiignore` is updated too.
 - A plain `run_` script executes on every `chezmoi apply`; the checksum trigger
   pattern only provides stateful reruns with `run_onchange_` scripts.
+- The macOS login keychain is locked in SSH sessions, so `gh` and `git push`
+  cannot read their credentials. The user must run `security unlock-keychain`
+  first.
 - `exact_` directories may delete unmanaged files from their destination.
 - Template validation should render the whole file, not inspect only the Go
   template expression.
