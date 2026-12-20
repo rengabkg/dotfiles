@@ -1,3 +1,8 @@
 macos/
 AGENTS.md
 CLAUDE.md
+{{ if ne .chezmoi.os "darwin" }}
+.claude/
+{{ else if ne (output "scutil" "--get" "ComputerName" | trim) "Zeus" }}
+.claude/
+{{ end }}

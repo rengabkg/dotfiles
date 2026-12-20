@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Sets only the status line. Claude Code writes its own settings to this file,
+# so everything else in it is kept. chezmoi passes the current file on stdin.
+
+current=$(cat)
+[[ $current == *[![:space:]]* ]] || current='{}'
+printf '%s' "$current" | jq '.statusLine = {
+  type: "command",
+  command: "bash ~/.claude/statusline-command.sh",
+  refreshInterval: 60
+}'

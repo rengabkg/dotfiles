@@ -64,6 +64,10 @@ chezmoi apply
 - `macos/brew/laptop.brewfile` contains packages only for the MacBook Air.
 - `macos/defaults/stats.plist` contains Stats menu bar preferences for the
   MacBook Air, and `macos/defaults/stats-desktop.plist` those for the Mac mini.
+- `private_dot_claude/` contains the Claude Code status line for the Mac mini.
+  `modify_settings.json` sets only the `statusLine` entry and keeps the rest of
+  `~/.claude/settings.json`, which Claude Code also writes to. `.chezmoiignore`
+  skips this directory on other machines, chosen by computer name.
 - `macos/` is ignored as a chezmoi target; run scripts consume its files from
   the source directory.
 
@@ -88,7 +92,8 @@ rendered script and makes chezmoi run it again.
 ## Gotchas
 
 - Renaming the Mac mini from `Zeus` makes it use `laptop.brewfile` and the
-  MacBook Air's Stats plist unless the name in both scripts is updated too.
+  MacBook Air's Stats plist, and stops managing `~/.claude`, unless the name in
+  both scripts and `.chezmoiignore` is updated too.
 - A plain `run_` script executes on every `chezmoi apply`; the checksum trigger
   pattern only provides stateful reruns with `run_onchange_` scripts.
 - `exact_` directories may delete unmanaged files from their destination.
