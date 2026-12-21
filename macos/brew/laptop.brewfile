@@ -19,9 +19,6 @@ brew "python3"
 # Gcloud
 cask "gcloud-cli"
 
-# Docker
-cask "docker-desktop"
-
 # Buf
 tap "bufbuild/buf"
 brew "buf"
