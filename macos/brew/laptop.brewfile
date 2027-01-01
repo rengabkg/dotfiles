@@ -21,9 +21,6 @@ brew "python@3.14"
 # Local testing
 cask "kreya"
 
-# Fonts
-cask "font-go-mono-nerd-font"
-
 # Mac App Store Applications.
 mas "Bitwarden", id: 1352778147
 mas "Kindle", id: 302584613
