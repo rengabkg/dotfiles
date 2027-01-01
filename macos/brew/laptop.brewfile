@@ -8,7 +8,6 @@ cask "caffeine"
 cask "firefox"
 cask "hiddenbar"                # For hiding menu bar items.
 cask "logseq"
-cask "proton-mail-bridge"       # For accessing Proton Mail in Apple Mail.
 cask "sony-ps-remote-play"
 cask "transmission"             # Torrent client.
 cask "whatsapp"
