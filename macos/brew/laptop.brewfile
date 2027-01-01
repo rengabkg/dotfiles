@@ -2,14 +2,8 @@
 
 brew "gnupg"
 brew "mas"
-brew "pandoc"
 
 cask "caffeine"
-cask "firefox"
-cask "hiddenbar"                # For hiding menu bar items.
-cask "logseq"
-cask "sony-ps-remote-play"
-cask "transmission"             # Torrent client.
 cask "whatsapp"
 
 # Python (used by gcloud, see CLOUDSDK_PYTHON in dot_zshrc)
@@ -24,7 +18,6 @@ brew "buf"
 
 # Local testing
 cask "kreya"
-cask "ngrok"
 
 # Terraform
 brew "tfenv"
