@@ -16,10 +16,14 @@ install_brewfile() {
 }
 
 # {{ include "macos/brew/common.brewfile" | sha256sum }}
+{{- if eq $machine "desktop" }}
 # {{ include "macos/brew/dev.brewfile" | sha256sum }}
+{{- end }}
 # {{ include (printf "macos/brew/%s.brewfile" $machine) | sha256sum }}
 install_brewfile "common"
+{{- if eq $machine "desktop" }}
 install_brewfile "dev"
+{{- end }}
 install_brewfile "{{ $machine }}"
 
 {{ end }}

@@ -58,10 +58,13 @@ chezmoi apply
   as weekly refreshed archives.
 - `macos/brew/common.brewfile` contains everyday applications and utilities
   for every Mac.
-- `macos/brew/dev.brewfile` contains development tools for every Mac.
+- `macos/brew/dev.brewfile` contains development tools for the Mac mini only,
+  despite its header comment. Editing that comment would change the checksum and
+  make the Mac mini run `brew bundle` again.
 - `macos/brew/desktop.brewfile` contains packages only for the Mac mini, which
   is a development machine and homelab server.
-- `macos/brew/laptop.brewfile` contains packages only for the MacBook Air.
+- `macos/brew/laptop.brewfile` contains packages only for the MacBook Air,
+  including the few development tools it still needs.
 - `macos/defaults/stats.plist` contains Stats menu bar preferences for the
   MacBook Air, and `macos/defaults/stats-desktop.plist` those for the Mac mini.
 - `private_dot_claude/` contains the Claude Code status line for the Mac mini.
@@ -73,20 +76,21 @@ chezmoi apply
 
 Run scripts execute in lexical order:
 
-1. `run_onchange_before_00-install-packages-macos.sh.tmpl` installs the common,
-   dev, and machine-specific Brewfiles on macOS. It uses `desktop.brewfile`
-   when the macOS computer name is `Zeus` and `laptop.brewfile` otherwise.
+1. `run_onchange_before_00-install-packages-macos.sh.tmpl` installs the common
+   and machine-specific Brewfiles on macOS. It uses `dev.brewfile` and
+   `desktop.brewfile` when the macOS computer name is `Zeus` and
+   `laptop.brewfile` otherwise.
 2. `run_onchange_after_00-setup-macos-defaults.sh.tmpl` applies macOS defaults
    and the machine's Stats plist on macOS, chosen by computer name in the same
    way.
 3. `run_onchange_after_02-setup-rust-toolchain.sh.tmpl` sets up the stable
-   Rust toolchain and its development components on macOS.
+   Rust toolchain and its development components on the Mac mini.
 
 Python projects and command-line tools are managed with uv, installed by
-`macos/brew/dev.brewfile`.
+`macos/brew/dev.brewfile` and `macos/brew/laptop.brewfile`.
 
-GitHub is managed with `gh`, also installed by `macos/brew/dev.brewfile`. Sign
-in once on each machine with
+GitHub is managed with `gh`, installed by the same two Brewfiles. Sign in once
+on each machine with
 `gh auth login --web --git-protocol ssh --skip-ssh-key`. Never add its token or
 `~/.config/gh/hosts.yml` to this repository.
 
@@ -97,8 +101,9 @@ rendered script and makes chezmoi run it again.
 ## Gotchas
 
 - Renaming the Mac mini from `Zeus` makes it use `laptop.brewfile` and the
-  MacBook Air's Stats plist, and stops managing `~/.claude`, unless the name in
-  both scripts and `.chezmoiignore` is updated too.
+  MacBook Air's Stats plist, and stops installing `dev.brewfile`, setting up
+  Rust, and managing `~/.claude`, unless the name in all three scripts and
+  `.chezmoiignore` is updated too.
 - A plain `run_` script executes on every `chezmoi apply`; the checksum trigger
   pattern only provides stateful reruns with `run_onchange_` scripts.
 - The macOS login keychain is locked in SSH sessions, so `gh` and `git push`

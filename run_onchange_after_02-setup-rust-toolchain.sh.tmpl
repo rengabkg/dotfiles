@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-{{ if eq .chezmoi.os "darwin" }}
+{{ if and (eq .chezmoi.os "darwin") (eq (output "scutil" "--get" "ComputerName" | trim) "Zeus") }}
 echo "===== Setting up Rust toolchain ====="
 
 # rustup is keg-only. Bootstrap scripts do not load the interactive shell PATH.

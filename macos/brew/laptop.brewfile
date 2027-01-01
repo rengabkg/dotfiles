@@ -6,21 +6,20 @@ brew "mas"
 cask "caffeine"
 cask "whatsapp"
 
-# Python (used by gcloud, see CLOUDSDK_PYTHON in dot_zshrc)
+# Development tools. The Mac mini does the heavy work, so dev.brewfile is not
+# installed here.
+brew "direnv"
+brew "gh"                       # GitHub CLI, also used by coding agents.
+brew "uv"
+cask "codex"
+cask "visual-studio-code"
+
+# Python (existing virtual environments link to these; uv manages new ones)
 brew "python3"
-
-# Gcloud
-cask "gcloud-cli"
-
-# Buf
-tap "bufbuild/buf"
-brew "buf"
+brew "python@3.14"
 
 # Local testing
 cask "kreya"
-
-# Terraform
-brew "tfenv"
 
 # Fonts
 cask "font-go-mono-nerd-font"
