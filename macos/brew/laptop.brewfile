@@ -10,13 +10,9 @@ cask "whatsapp"
 # installed here.
 brew "direnv"
 brew "gh"                       # GitHub CLI, also used by coding agents.
-brew "uv"
+brew "uv"                       # Also installs and manages Python versions.
 cask "codex"
 cask "visual-studio-code"
-
-# Python (existing virtual environments link to these; uv manages new ones)
-brew "python3"
-brew "python@3.14"
 
 # Local testing
 cask "kreya"
